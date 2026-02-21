@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divya-Data | AI Celebrity Astrology</title>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --blush: #FCE7F3;
+            --lilac: #EDE9FE;
+            --sky: #E0F2FE;
+            --cream: #FFFAF8;
+            --deep-purple: #6D28D9;
+            --text-dark: #1F2937;
+            --glass: rgba(255, 255, 255, 0.6);
+            --gradient: linear-gradient(135deg, #F472B6 0%, #8B5CF6 100%);
+            --glow: 0 0 20px rgba(237, 233, 254, 0.8);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Elements */
+        .bg-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.5;
+            animation: float 15s infinite alternate ease-in-out;
+        }
+
+        .glow-1 { background: var(--blush); top: -100px; left: -100px; }
+        .glow-2 { background: var(--sky); bottom: -100px; right: -100px; animation-delay: -5s; }
+        .glow-3 { background: var(--lilac); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 100px) scale(1.2); }
+        }
+
+        /* Layout */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--deep-purple);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        p.subtitle {
+            color: #6B7280;
+            font-size: 1.1rem;
+        }
+
+        /* Glass Cards */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        /* Form Controls */
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #4B5563;
+        }
+
+        input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 2px solid var(--lilac);
+            background: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #F472B6;
+        }
+
+        button {
+            width: 100%;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 15px;
+            background: var(--gradient);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Results Section */
+        #results {
+            display: none;
+        }
+
+        .match-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border-left: 6px solid #8B5CF6;
+            animation: slideUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .match-rank {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #D1D5DB;
+        }
+
+        .match-info h3 {
+            color: var(--deep-purple);
+            margin-bottom: 0.2rem;
+        }
+
+        .match-percentage {
+            background: var(--blush);
+            color: #BE185D;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .chart-container {
+            margin-top: 2rem;
+            height: 300px;
+            position: relative;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--lilac);
+            border-top: 5px solid #F472B6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .match-card { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+
+    <div class="container">
+        <header>
+            <span class="brand">DIVYA-DATA</span>
+            <h1>Cosmic Twin Finder</h1>
+            <p class="subtitle">Which celebrity shares your emotional blueprint?</p>
+        </header>
+
+        <section class="card" id="input-section">
+            <div class="input-group">
+                <label for="userName">Your Name</label>
+                <input type="text" id="userName" placeholder="Enter your name" required>
+            </div>
+            <div class="input-group">
+                <label for="birthDate">Birth Date</label>
+                <input type="date" id="birthDate" required>
+            </div>
+            <button onclick="calculateCompatibility()">Compare Stars</button>
+        </section>
+
+        <div class="loading" id="loader">
+            <div class="spinner"></div>
+            <p>Scanning the heavens for your match...</p>
+        </div>
+
+        <section id="results">
+            <div class="card">
+                <h2 style="margin-bottom: 1.5rem; color: var(--deep-purple);">Your Top Matches</h2>
+                <div id="match-list"></div>
+                
+                <div class="chart-container">
+                    <canvas id="similarityChart"></canvas>
+                </div>
+
+                <div style="margin-top: 2rem; text-align: center;">
+                    <button onclick="resetApp()" style="background: var(--sky); color: #0369A1; box-shadow: none;">Try Another Soul</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // --- DATASET ---
+        const celebrities = [
+            { name: "Beyoncé", sign: "Virgo", element: "Earth", leadership: 95, emotional: 80, trait: "Perfectionist" },
+            { name: "Elon Musk", sign: "Cancer", element: "Water", leadership: 98, emotional: 60, trait: "Visionary" },
+            { name: "Selena Gomez", sign: "Cancer", element: "Water", leadership: 75, emotional: 95, trait: "Empathetic" },
+            { name: "Barack Obama", sign: "Leo", element: "Fire", leadership: 99, emotional: 85, trait: "Charismatic" },
+            { name: "Taylor Swift", sign: "Sagittarius", element: "Fire", leadership: 90, emotional: 98, trait: "Poetic" },
+            { name: "Harry Styles", sign: "Aquarius", element: "Air", leadership: 70, emotional: 92, trait: "Free-spirited" },
+            { name: "Kim Kardashian", sign: "Libra", element: "Air", leadership: 92, emotional: 70, trait: "Harmonious" },
+            { name: "Leonardo DiCaprio", sign: "Scorpio", element: "Water", leadership: 85, emotional: 90, trait: "Intense" },
+            { name: "Zendaya", sign: "Virgo", element: "Earth", leadership: 82, emotional: 88, trait: "Authentic" },
+            { name: "Drake", sign: "Scorpio", element: "Water", leadership: 88, emotional: 96, trait: "Mysterious" },
+            { name: "Rihanna", sign: "Pisces", element: "Water", leadership: 94, emotional: 82, trait: "Rebellious" },
+            { name: "Timothée Chalamet", sign: "Capricorn", element: "Earth", leadership: 65, emotional: 94, trait: "Disciplined" },
+            { name: "Angelina Jolie", sign: "Gemini", element: "Air", leadership: 85, emotional: 90, trait: "Dynamic" },
+            { name: "Justin Bieber", sign: "Pisces", element: "Water", leadership: 70, emotional: 95, trait: "Sensitive" },
+            { name: "Dwayne Johnson", sign: "Taurus", element: "Earth", leadership: 98, emotional: 75, trait: "Relentless" },
+            { name: "Lady Gaga", sign: "Aries", element: "Fire", leadership: 92, emotional: 88, trait: "Pioneering" },
+            { name: "Adele", sign: "Taurus", element: "Earth", leadership: 75, emotional: 99, trait: "Soulful" },
+            { name: "Billie Eilish", sign: "Sagittarius", element: "Fire", leadership: 60, emotional: 98, trait: "Atmospheric" },
+            { name: "Kendall Jenner", sign: "Scorpio", element: "Water", leadership: 78, emotional: 65, trait: "Private" },
+            { name: "Robert Downey Jr.", sign: "Aries", element: "Fire", leadership: 90, emotional: 82, trait: "Witty" }
+        ];
+
+        const signs = [
+            { name: "Aries", start: "03-21", end: "04-19", element: "Fire" },
+            { name: "Taurus", start: "04-20", end: "05-20", element: "Earth" },
+            { name: "Gemini", start: "05-21", end: "06-20", element: "Air" },
+            { name: "Cancer", start: "06-21", end: "07-22", element: "Water" },
+            { name: "Leo", start: "07-23", end: "08-22", element: "Fire" },
+            { name: "Virgo", start: "08-23", end: "09-22", element: "Earth" },
+            { name: "Libra", start: "09-23", end: "10-22", element: "Air" },
+            { name: "Scorpio", start: "10-23", end: "11-21", element: "Water" },
+            { name: "Sagittarius", start: "11-22", end: "12-21", element: "Fire" },
+            { name: "Capricorn", start: "12-22", end: "01-19", element: "Earth" },
+            { name: "Aquarius", start: "01-20", end: "02-18", element: "Air" },
+            { name: "Pisces", start: "02-19", end: "03-20", element: "Water" }
+        ];
+
+        let myChart = null;
+
+        function getZodiac(dateString) {
+            const date = new Date(dateString);
+            const m = date.getMonth() + 1;
+            const d = date.getDate();
+            const dateVal = m * 100 + d;
+
+            if (dateVal >= 321 && dateVal <= 419) return signs[0];
+            if (dateVal >= 420 && dateVal <= 520) return signs[1];
+            if (dateVal >= 521 && dateVal <= 620) return signs[2];
+            if (dateVal >= 621 && dateVal <= 722) return signs[3];
+            if (dateVal >= 723 && dateVal <= 822) return signs[4];
+            if (dateVal >= 823 && dateVal <= 922) return signs[5];
+            if (dateVal >= 923 && dateVal <= 1022) return signs[6];
+            if (dateVal >= 1023 && dateVal <= 1121) return signs[7];
+            if (dateVal >= 1122 && dateVal <= 1221) return signs[8];
+            if (dateVal >= 1222 || dateVal <= 119) return signs[9];
+            if (dateVal >= 120 && dateVal <= 218) return signs[10];
+            return signs[11];
+        }
+
+        async function calculateCompatibility() {
+            const name = document.getElementById('userName').value;
+            const bDay = document.getElementById('birthDate').value;
+
+            if (!name || !bDay) {
+                alert("Please share your name and birth date to consult the stars.");
+                return;
+            }
+
+            // UI Transitions
+            document.getElementById('input-section').style.display = 'none';
+            document.getElementById('loader').style.display = 'block';
+
+            // Fake processing delay for emotional impact
+            await new Promise(r => setTimeout(r, 2500));
+
+            const mySign = getZodiac(bDay);
+            
+            // Calculation Algorithm
+            const results = celebrities.map(cel => {
+                let score = 0;
+                
+                // Sign Match
+                if (cel.sign === mySign.name) score += 40;
+                
+                // Element Match
+                if (cel.element === mySign.element) score += 30;
+                
+                // Pattern Match (Simulated via random variance based on sign compatibility)
+                const baseSimilarity = 15 + Math.floor(Math.random() * 15);
+                score += baseSimilarity;
+
+                return { ...cel, totalScore: score };
+            }).sort((a, b) => b.totalScore - a.totalScore);
+
+            displayResults(results.slice(0, 3));
+        }
+
+        function displayResults(topThree) {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+
+            const list = document.getElementById('match-list');
+            list.innerHTML = '';
+
+            topThree.forEach((cel, index) => {
+                const div = document.createElement('div');
+                div.className = 'match-card';
+                div.style.animationDelay = `${index * 0.2}s`;
+                div.innerHTML = `
+                    <div class="match-rank">#${index + 1}</div>
+                    <div class="match-info">
+                        <h3>${cel.name}</h3>
+                        <p style="font-size: 0.9rem; color: #6B7280;">${cel.sign} • ${cel.trait}</p>
+                    </div>
+                    <div style="margin-left: auto">
+                        <span class="match-percentage">${cel.totalScore}% Match</span>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+
+            renderChart(topThree);
+        }
+
+        function renderChart(data) {
+            const ctx = document.getElementById('similarityChart').getContext('2d');
+            
+            if (myChart) myChart.destroy();
+
+            myChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.map(c => c.name),
+                    datasets: [
+                        {
+                            label: 'Leadership',
+                            data: data.map(c => c.leadership),
+                            backgroundColor: '#EDE9FE',
+                            borderColor: '#8B5CF6',
+                            borderWidth: 1,
+                            borderRadius: 8
+                        },
+                        {
+                            label: 'Emotional Depth',
+                            data: data.map(c => c.emotional),
+                            backgroundColor: '#FCE7F3',
+                            borderColor: '#F472B6',
+                            borderWidth: 1,
+                            borderRadius: 8
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 100 }
+                    }
+                }
+            });
+        }
+
+        function resetApp() {
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('input-section').style.display = 'block';
+            document.getElementById('userName').value = '';
+            document.getElementById('birthDate').value = '';
+        }
+    </script>
+</body>
+</html>
