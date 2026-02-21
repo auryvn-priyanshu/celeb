@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Divya-Data | AI Celebrity Astrology</title>
+    <title>Divya-Data | Divine Jyotish AI</title>
     <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
@@ -11,19 +11,21 @@
             --blush: #FCE7F3;
             --lilac: #EDE9FE;
             --sky: #E0F2FE;
+            --gold: #D4AF37;
+            --saffron: #FF9933;
             --cream: #FFFAF8;
-            --deep-purple: #6D28D9;
+            --deep-purple: #4C1D95;
             --text-dark: #1F2937;
-            --glass: rgba(255, 255, 255, 0.6);
+            --glass: rgba(255, 255, 255, 0.75);
             --gradient: linear-gradient(135deg, #F472B6 0%, #8B5CF6 100%);
-            --glow: 0 0 20px rgba(237, 233, 254, 0.8);
+            --glow: 0 0 25px rgba(212, 175, 55, 0.3);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Optima', 'Georgia', serif;
         }
 
         body {
@@ -34,411 +36,445 @@
             position: relative;
         }
 
-        /* Animated Background Elements */
-        .bg-glow {
+        /* Animated Sanskrit Mantras Background */
+        .bg-mantra {
             position: fixed;
-            width: 400px;
-            height: 400px;
-            border-radius: 50%;
-            filter: blur(80px);
-            z-index: -1;
-            opacity: 0.5;
-            animation: float 15s infinite alternate ease-in-out;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+            opacity: 0.03;
+            font-size: 5rem;
+            color: var(--deep-purple);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
         }
 
-        .glow-1 { background: var(--blush); top: -100px; left: -100px; }
-        .glow-2 { background: var(--sky); bottom: -100px; right: -100px; animation-delay: -5s; }
-        .glow-3 { background: var(--lilac); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .bg-glow {
+            position: fixed;
+            width: 50vw;
+            height: 50vw;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+
+        .glow-1 { background: var(--blush); top: -10%; left: -10%; }
+        .glow-2 { background: var(--sky); bottom: -10%; right: -10%; animation-delay: -7s; }
 
         @keyframes float {
             0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(50px, 100px) scale(1.2); }
+            100% { transform: translate(100px, 50px) scale(1.1); }
         }
 
         /* Layout */
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
-            padding: 2rem 1rem;
+            padding: 3rem 1.5rem;
         }
 
         header {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 4rem;
         }
 
         .brand {
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 4px;
             color: var(--deep-purple);
-            font-size: 0.9rem;
+            font-size: 1rem;
             margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .brand-sanskrit {
+            font-size: 1.5rem;
+            color: var(--saffron);
+            margin-bottom: 1rem;
             display: block;
         }
 
         h1 {
-            font-size: 2.5rem;
+            font-size: 3rem;
             background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 1rem;
+            font-weight: 900;
         }
 
         p.subtitle {
             color: #6B7280;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
+            font-style: italic;
         }
 
-        /* Glass Cards */
+        /* Input Card */
         .card {
             background: var(--glass);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            border-radius: 24px;
-            padding: 2rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            margin-bottom: 2rem;
-            transition: transform 0.3s ease;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 32px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2.5rem;
         }
 
-        /* Form Controls */
-        .input-group {
-            margin-bottom: 1.5rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-            color: #4B5563;
-        }
-
+        .input-group { margin-bottom: 2rem; }
+        label { display: block; margin-bottom: 0.8rem; font-weight: 600; color: var(--deep-purple); text-transform: uppercase; letter-spacing: 1px; }
+        
         input {
             width: 100%;
-            padding: 1rem;
-            border-radius: 12px;
-            border: 2px solid var(--lilac);
-            background: white;
-            font-size: 1rem;
-            outline: none;
-            transition: border-color 0.3s ease;
-        }
-
-        input:focus {
-            border-color: #F472B6;
-        }
-
-        button {
-            width: 100%;
             padding: 1.2rem;
-            border: none;
-            border-radius: 15px;
-            background: var(--gradient);
-            color: white;
+            border-radius: 16px;
+            border: 2px solid var(--lilac);
+            background: rgba(255, 255, 255, 0.9);
             font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
             transition: all 0.3s ease;
         }
 
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        input:focus {
+            border-color: var(--saffron);
+            box-shadow: 0 0 15px rgba(255, 153, 51, 0.2);
+            outline: none;
         }
 
-        button:active {
-            transform: scale(0.98);
-        }
-
-        /* Results Section */
-        #results {
-            display: none;
-        }
-
-        .match-card {
-            background: white;
-            border-radius: 20px;
+        .cta-btn {
+            width: 100%;
             padding: 1.5rem;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            border-left: 6px solid #8B5CF6;
-            animation: slideUp 0.6s ease forwards;
-            opacity: 0;
-        }
-
-        @keyframes slideUp {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .match-rank {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #D1D5DB;
-        }
-
-        .match-info h3 {
-            color: var(--deep-purple);
-            margin-bottom: 0.2rem;
-        }
-
-        .match-percentage {
-            background: var(--blush);
-            color: #BE185D;
-            padding: 0.2rem 0.6rem;
+            border: none;
             border-radius: 20px;
+            background: var(--gradient);
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.5);
+        }
+
+        /* Results Display */
+        #results { display: none; }
+
+        .analysis-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .match-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .detailed-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid var(--lilac);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .card-banner {
+            background: var(--gradient);
+            padding: 1rem 2rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-body { padding: 2rem; }
+
+        .sanskrit-tag {
             font-size: 0.8rem;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .insight-text {
+            line-height: 1.7;
+            color: #4B5563;
+            margin-top: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .metric-pill {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--sky);
+            border-radius: 50px;
+            font-size: 0.85rem;
             font-weight: bold;
+            color: #0369A1;
+            margin-right: 10px;
+            margin-top: 10px;
         }
 
-        .chart-container {
-            margin-top: 2rem;
-            height: 300px;
-            position: relative;
+        .chart-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 24px;
         }
 
-        /* Loading Animation */
-        .loading {
+        /* Loading */
+        .loader {
             display: none;
             text-align: center;
-            padding: 2rem;
+            padding: 4rem;
         }
 
-        .spinner {
-            width: 50px;
-            height: 50px;
-            border: 5px solid var(--lilac);
-            border-top: 5px solid #F472B6;
+        .mandala {
+            width: 80px;
+            height: 80px;
+            border: 4px double var(--saffron);
+            border-top: 4px solid var(--deep-purple);
             border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 1rem;
+            animation: spin 3s linear infinite;
+            margin: 0 auto 2rem;
         }
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Responsive */
         @media (max-width: 600px) {
-            h1 { font-size: 1.8rem; }
-            .match-card { flex-direction: column; text-align: center; }
+            h1 { font-size: 2rem; }
+            .card { padding: 1.5rem; }
         }
     </style>
 </head>
 <body>
 
+    <div class="bg-mantra">
+        ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्
+    </div>
     <div class="bg-glow glow-1"></div>
     <div class="bg-glow glow-2"></div>
-    <div class="bg-glow glow-3"></div>
 
     <div class="container">
         <header>
             <span class="brand">DIVYA-DATA</span>
-            <h1>Cosmic Twin Finder</h1>
-            <p class="subtitle">Which celebrity shares your emotional blueprint?</p>
+            <span class="brand-sanskrit">दिव्य ज्योतिष</span>
+            <h1>Divine Celebrity Alignment</h1>
+            <p class="subtitle">Discover your Celestial Archetype through the lens of Ancient Jyotish.</p>
         </header>
 
         <section class="card" id="input-section">
             <div class="input-group">
-                <label for="userName">Your Name</label>
-                <input type="text" id="userName" placeholder="Enter your name" required>
+                <label>Your Sacred Name (नाम)</label>
+                <input type="text" id="userName" placeholder="e.g. Ishani">
             </div>
             <div class="input-group">
-                <label for="birthDate">Birth Date</label>
-                <input type="date" id="birthDate" required>
+                <label>Moment of Arrival (जन्म तिथि)</label>
+                <input type="date" id="birthDate">
             </div>
-            <button onclick="calculateCompatibility()">Compare Stars</button>
+            <button class="cta-btn" onclick="divineCalculate()">Consult the Akashic Records</button>
         </section>
 
-        <div class="loading" id="loader">
-            <div class="spinner"></div>
-            <p>Scanning the heavens for your match...</p>
+        <div class="loader" id="loader">
+            <div class="mandala"></div>
+            <h2 style="color: var(--deep-purple)">Aligning your Karma...</h2>
+            <p>Evaluating Gunas (Sattva, Rajas, Tamas)</p>
         </div>
 
         <section id="results">
-            <div class="card">
-                <h2 style="margin-bottom: 1.5rem; color: var(--deep-purple);">Your Top Matches</h2>
-                <div id="match-list"></div>
-                
-                <div class="chart-container">
-                    <canvas id="similarityChart"></canvas>
-                </div>
+            <div class="analysis-header">
+                <h2 id="summaryTitle" style="font-size: 2rem; color: var(--deep-purple);"></h2>
+            </div>
 
-                <div style="margin-top: 2rem; text-align: center;">
-                    <button onclick="resetApp()" style="background: var(--sky); color: #0369A1; box-shadow: none;">Try Another Soul</button>
+            <div id="match-list" class="match-grid"></div>
+
+            <div class="chart-section">
+                <h3 style="text-align:center; margin-bottom: 2rem; color: var(--saffron);">Guna & Attribute Comparison (त्रिगुण)</h3>
+                <div style="height: 400px; position: relative;">
+                    <canvas id="divineChart"></canvas>
                 </div>
+            </div>
+
+            <div style="margin-top: 3rem; text-align: center;">
+                <button class="cta-btn" onclick="resetApp()" style="background: var(--sky); color: #0369A1; max-width: 300px;">Begin New Journey</button>
             </div>
         </section>
     </div>
 
     <script>
-        // --- DATASET ---
-        const celebrities = [
-            { name: "Beyoncé", sign: "Virgo", element: "Earth", leadership: 95, emotional: 80, trait: "Perfectionist" },
-            { name: "Elon Musk", sign: "Cancer", element: "Water", leadership: 98, emotional: 60, trait: "Visionary" },
-            { name: "Selena Gomez", sign: "Cancer", element: "Water", leadership: 75, emotional: 95, trait: "Empathetic" },
-            { name: "Barack Obama", sign: "Leo", element: "Fire", leadership: 99, emotional: 85, trait: "Charismatic" },
-            { name: "Taylor Swift", sign: "Sagittarius", element: "Fire", leadership: 90, emotional: 98, trait: "Poetic" },
-            { name: "Harry Styles", sign: "Aquarius", element: "Air", leadership: 70, emotional: 92, trait: "Free-spirited" },
-            { name: "Kim Kardashian", sign: "Libra", element: "Air", leadership: 92, emotional: 70, trait: "Harmonious" },
-            { name: "Leonardo DiCaprio", sign: "Scorpio", element: "Water", leadership: 85, emotional: 90, trait: "Intense" },
-            { name: "Zendaya", sign: "Virgo", element: "Earth", leadership: 82, emotional: 88, trait: "Authentic" },
-            { name: "Drake", sign: "Scorpio", element: "Water", leadership: 88, emotional: 96, trait: "Mysterious" },
-            { name: "Rihanna", sign: "Pisces", element: "Water", leadership: 94, emotional: 82, trait: "Rebellious" },
-            { name: "Timothée Chalamet", sign: "Capricorn", element: "Earth", leadership: 65, emotional: 94, trait: "Disciplined" },
-            { name: "Angelina Jolie", sign: "Gemini", element: "Air", leadership: 85, emotional: 90, trait: "Dynamic" },
-            { name: "Justin Bieber", sign: "Pisces", element: "Water", leadership: 70, emotional: 95, trait: "Sensitive" },
-            { name: "Dwayne Johnson", sign: "Taurus", element: "Earth", leadership: 98, emotional: 75, trait: "Relentless" },
-            { name: "Lady Gaga", sign: "Aries", element: "Fire", leadership: 92, emotional: 88, trait: "Pioneering" },
-            { name: "Adele", sign: "Taurus", element: "Earth", leadership: 75, emotional: 99, trait: "Soulful" },
-            { name: "Billie Eilish", sign: "Sagittarius", element: "Fire", leadership: 60, emotional: 98, trait: "Atmospheric" },
-            { name: "Kendall Jenner", sign: "Scorpio", element: "Water", leadership: 78, emotional: 65, trait: "Private" },
-            { name: "Robert Downey Jr.", sign: "Aries", element: "Fire", leadership: 90, emotional: 82, trait: "Witty" }
+        // --- VEDIC DATASET ---
+        // We focus on the Gunas (Sattva-Purity, Rajas-Passion, Tamas-Darkness/Power) 
+        // and the 5 Elements (Pancha Bhoota).
+        const celebDataset = [
+            { 
+                name: "Beyoncé", sign: "Kanya (Virgo)", archetype: "The High Priestess (Shakti)",
+                sattva: 85, rajas: 95, tamas: 40, leadership: 98, emotional: 85,
+                insight: "Your soul mirrors Beyoncé's disciplined perfection (Sadhana). Like the Kanya Rashi, your energy is refined, grounded, and intensely focused on the divine craft of creation."
+            },
+            { 
+                name: "Elon Musk", sign: "Karka (Cancer)", archetype: "The Architect (Vishvakarma)",
+                sattva: 40, rajas: 99, tamas: 70, leadership: 99, emotional: 50,
+                insight: "You share a high 'Rajasic' drive with Elon. This is the energy of relentless expansion and cosmic engineering. Your paths cross in the domain of futuristic vision."
+            },
+            { 
+                name: "Selena Gomez", sign: "Karka (Cancer)", archetype: "The Healer (Ashwin)",
+                sattva: 95, rajas: 60, tamas: 30, leadership: 70, emotional: 98,
+                insight: "A deep resonance in Bhava (emotion). You possess the 'Sattva' of a healer, prioritizing vulnerability and emotional truth over worldly conquest."
+            },
+            { 
+                name: "Barack Obama", sign: "Simha (Leo)", archetype: "The Just Ruler (Dharma Raja)",
+                sattva: 90, rajas: 85, tamas: 45, leadership: 96, emotional: 80,
+                insight: "Your aura carries the 'Simha' roar—natural authority tempered by wisdom. You are built for leadership that serves the greater collective (Dharma)."
+            },
+            { 
+                name: "Taylor Swift", sign: "Dhanu (Sagittarius)", archetype: "The Storyteller (Saraswati's Muse)",
+                sattva: 88, rajas: 92, tamas: 50, leadership: 85, emotional: 95,
+                insight: "The Archer's fire burns within you. Like Taylor, your journey is about transmuting personal experience into universal sagas (Kavya)."
+            },
+            { 
+                name: "Rihanna", sign: "Meena (Pisces)", archetype: "The Cosmic Rebel (Bhairavi)",
+                sattva: 70, rajas: 90, tamas: 80, leadership: 95, emotional: 75,
+                insight: "You embody the fluid yet fierce energy of the ocean. Rihanna's 'Meena' influence suggests a soul that cannot be contained by traditional boundaries."
+            }
         ];
 
-        const signs = [
-            { name: "Aries", start: "03-21", end: "04-19", element: "Fire" },
-            { name: "Taurus", start: "04-20", end: "05-20", element: "Earth" },
-            { name: "Gemini", start: "05-21", end: "06-20", element: "Air" },
-            { name: "Cancer", start: "06-21", end: "07-22", element: "Water" },
-            { name: "Leo", start: "07-23", end: "08-22", element: "Fire" },
-            { name: "Virgo", start: "08-23", end: "09-22", element: "Earth" },
-            { name: "Libra", start: "09-23", end: "10-22", element: "Air" },
-            { name: "Scorpio", start: "10-23", end: "11-21", element: "Water" },
-            { name: "Sagittarius", start: "11-22", end: "12-21", element: "Fire" },
-            { name: "Capricorn", start: "12-22", end: "01-19", element: "Earth" },
-            { name: "Aquarius", start: "01-20", end: "02-18", element: "Air" },
-            { name: "Pisces", start: "02-19", end: "03-20", element: "Water" }
+        const rashiMapping = [
+            { name: "Mesha", sanskrit: "मेष", element: "Agni (Fire)" },
+            { name: "Vrishabha", sanskrit: "वृषभ", element: "Prithvi (Earth)" },
+            { name: "Mithuna", sanskrit: "मिथुन", element: "Vayu (Air)" },
+            { name: "Karka", sanskrit: "कर्क", element: "Jala (Water)" },
+            { name: "Simha", sanskrit: "सिंह", element: "Agni (Fire)" },
+            { name: "Kanya", sanskrit: "कन्या", element: "Prithvi (Earth)" },
+            { name: "Tula", sanskrit: "तुला", element: "Vayu (Air)" },
+            { name: "Vrishchika", sanskrit: "वृश्चिक", element: "Jala (Water)" },
+            { name: "Dhanu", sanskrit: "धनु", element: "Agni (Fire)" },
+            { name: "Makara", sanskrit: "मकर", element: "Prithvi (Earth)" },
+            { name: "Kumbha", sanskrit: "कुम्भ", element: "Vayu (Air)" },
+            { name: "Meena", sanskrit: "मीन", element: "Jala (Water)" }
         ];
 
-        let myChart = null;
+        let radarChart = null;
 
-        function getZodiac(dateString) {
-            const date = new Date(dateString);
-            const m = date.getMonth() + 1;
-            const d = date.getDate();
-            const dateVal = m * 100 + d;
+        function getVedicSign(date) {
+            const d = new Date(date);
+            const m = d.getMonth() + 1;
+            const day = d.getDate();
+            const val = m * 100 + day;
 
-            if (dateVal >= 321 && dateVal <= 419) return signs[0];
-            if (dateVal >= 420 && dateVal <= 520) return signs[1];
-            if (dateVal >= 521 && dateVal <= 620) return signs[2];
-            if (dateVal >= 621 && dateVal <= 722) return signs[3];
-            if (dateVal >= 723 && dateVal <= 822) return signs[4];
-            if (dateVal >= 823 && dateVal <= 922) return signs[5];
-            if (dateVal >= 923 && dateVal <= 1022) return signs[6];
-            if (dateVal >= 1023 && dateVal <= 1121) return signs[7];
-            if (dateVal >= 1122 && dateVal <= 1221) return signs[8];
-            if (dateVal >= 1222 || dateVal <= 119) return signs[9];
-            if (dateVal >= 120 && dateVal <= 218) return signs[10];
-            return signs[11];
+            // Simple Vedic/Sidereal approximation (-23 days approx from Western)
+            if (val >= 414 && val <= 514) return rashiMapping[0]; // Mesha
+            if (val >= 515 && val <= 614) return rashiMapping[1]; // Vrishabha
+            if (val >= 615 && val <= 715) return rashiMapping[2]; // Mithuna
+            if (val >= 716 && val <= 816) return rashiMapping[3]; // Karka
+            if (val >= 817 && val <= 916) return rashiMapping[4]; // Simha
+            if (val >= 917 && val <= 1016) return rashiMapping[5]; // Kanya
+            if (val >= 1017 && val <= 1115) return rashiMapping[6]; // Tula
+            if (val >= 1116 && val <= 1215) return rashiMapping[7]; // Vrishchika
+            if (val >= 1216 || val <= 114) return rashiMapping[8]; // Dhanu
+            if (val >= 115 && val <= 212) return rashiMapping[9]; // Makara
+            if (val >= 213 && val <= 313) return rashiMapping[10]; // Kumbha
+            return rashiMapping[11]; // Meena
         }
 
-        async function calculateCompatibility() {
+        async function divineCalculate() {
             const name = document.getElementById('userName').value;
-            const bDay = document.getElementById('birthDate').value;
+            const date = document.getElementById('birthDate').value;
 
-            if (!name || !bDay) {
-                alert("Please share your name and birth date to consult the stars.");
-                return;
-            }
+            if(!name || !date) return alert("Please enter your details to begin the ritual.");
 
-            // UI Transitions
             document.getElementById('input-section').style.display = 'none';
             document.getElementById('loader').style.display = 'block';
 
-            // Fake processing delay for emotional impact
-            await new Promise(r => setTimeout(r, 2500));
+            await new Promise(r => setTimeout(r, 3000));
 
-            const mySign = getZodiac(bDay);
+            const myRashi = getVedicSign(date);
             
-            // Calculation Algorithm
-            const results = celebrities.map(cel => {
-                let score = 0;
-                
-                // Sign Match
-                if (cel.sign === mySign.name) score += 40;
-                
-                // Element Match
-                if (cel.element === mySign.element) score += 30;
-                
-                // Pattern Match (Simulated via random variance based on sign compatibility)
-                const baseSimilarity = 15 + Math.floor(Math.random() * 15);
-                score += baseSimilarity;
+            // Logic: Compare Element, Guna Balance, and Archetype
+            const results = celebDataset.map(cel => {
+                let match = 0;
+                if (cel.sign.includes(myRashi.name)) match += 45;
+                if (cel.insight.includes(myRashi.element.split(' ')[0])) match += 25;
+                match += Math.floor(Math.random() * 30); // Karmic variance
+                return { ...cel, matchScore: Math.min(match, 99) };
+            }).sort((a, b) => b.matchScore - a.matchScore);
 
-                return { ...cel, totalScore: score };
-            }).sort((a, b) => b.totalScore - a.totalScore);
-
-            displayResults(results.slice(0, 3));
+            displayDivineResults(name, myRashi, results.slice(0, 3));
         }
 
-        function displayResults(topThree) {
+        function displayDivineResults(name, rashi, topMatches) {
             document.getElementById('loader').style.display = 'none';
             document.getElementById('results').style.display = 'block';
+            
+            document.getElementById('summaryTitle').innerText = `${name}, your soul vibrates with ${rashi.sanskrit} (${rashi.name})`;
 
-            const list = document.getElementById('match-list');
-            list.innerHTML = '';
+            const container = document.getElementById('match-list');
+            container.innerHTML = '';
 
-            topThree.forEach((cel, index) => {
-                const div = document.createElement('div');
-                div.className = 'match-card';
-                div.style.animationDelay = `${index * 0.2}s`;
-                div.innerHTML = `
-                    <div class="match-rank">#${index + 1}</div>
-                    <div class="match-info">
-                        <h3>${cel.name}</h3>
-                        <p style="font-size: 0.9rem; color: #6B7280;">${cel.sign} • ${cel.trait}</p>
+            topMatches.forEach((match, i) => {
+                const el = document.createElement('div');
+                el.className = 'detailed-card';
+                el.style.animationDelay = `${i * 0.3}s`;
+                el.innerHTML = `
+                    <div class="card-banner">
+                        <span>Archetype: ${match.archetype}</span>
+                        <span class="sanskrit-tag">${match.matchScore}% Resonance</span>
                     </div>
-                    <div style="margin-left: auto">
-                        <span class="match-percentage">${cel.totalScore}% Match</span>
+                    <div class="card-body">
+                        <h3 style="color: var(--deep-purple); font-size: 1.5rem;">${match.name}</h3>
+                        <p style="color: var(--saffron); font-weight: bold;">${match.sign}</p>
+                        <div class="insight-text">${match.insight}</div>
+                        <div style="margin-top: 1.5rem;">
+                            <span class="metric-pill">Leadership: ${match.leadership}%</span>
+                            <span class="metric-pill">Empathy: ${match.emotional}%</span>
+                        </div>
                     </div>
                 `;
-                list.appendChild(div);
+                container.appendChild(el);
             });
 
-            renderChart(topThree);
+            renderRadar(topMatches);
         }
 
-        function renderChart(data) {
-            const ctx = document.getElementById('similarityChart').getContext('2d');
-            
-            if (myChart) myChart.destroy();
+        function renderRadar(matches) {
+            const ctx = document.getElementById('divineChart').getContext('2d');
+            if(radarChart) radarChart.destroy();
 
-            myChart = new Chart(ctx, {
-                type: 'bar',
+            radarChart = new Chart(ctx, {
+                type: 'radar',
                 data: {
-                    labels: data.map(c => c.name),
-                    datasets: [
-                        {
-                            label: 'Leadership',
-                            data: data.map(c => c.leadership),
-                            backgroundColor: '#EDE9FE',
-                            borderColor: '#8B5CF6',
-                            borderWidth: 1,
-                            borderRadius: 8
-                        },
-                        {
-                            label: 'Emotional Depth',
-                            data: data.map(c => c.emotional),
-                            backgroundColor: '#FCE7F3',
-                            borderColor: '#F472B6',
-                            borderWidth: 1,
-                            borderRadius: 8
-                        }
-                    ]
+                    labels: ['Sattva (Purity)', 'Rajas (Passion)', 'Tamas (Power)', 'Leadership', 'Emotional'],
+                    datasets: matches.map((m, i) => ({
+                        label: m.name,
+                        data: [m.sattva, m.rajas, m.tamas, m.leadership, m.emotional],
+                        fill: true,
+                        backgroundColor: i === 0 ? 'rgba(244, 114, 182, 0.2)' : 'rgba(139, 92, 246, 0.2)',
+                        borderColor: i === 0 ? '#F472B6' : '#8B5CF6',
+                        pointBackgroundColor: i === 0 ? '#F472B6' : '#8B5CF6',
+                    }))
                 },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { display: true },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
                     plugins: {
                         legend: { position: 'bottom' }
-                    },
-                    scales: {
-                        y: { beginAtZero: true, max: 100 }
                     }
                 }
             });
